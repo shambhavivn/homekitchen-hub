@@ -2,7 +2,7 @@ from fastapi import Depends, FastAPI
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.v1 import auth, chefs, dishes, slots
+from app.api.v1 import auth, chefs, dishes, orders, slots
 from app.core.db import get_session
 
 app = FastAPI(title="HomeKitchen Hub")
@@ -10,6 +10,7 @@ app.include_router(auth.router)
 app.include_router(chefs.router)
 app.include_router(dishes.router)
 app.include_router(slots.router)
+app.include_router(orders.router)
 
 
 @app.get("/health")
