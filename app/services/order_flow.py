@@ -3,6 +3,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.order import Order, OrderEvent, OrderItem
 from app.models.slot import SlotDish
+from app.services.delivery import create_delivery
 from app.services.ordering import OrderError
 
 ALLOWED = {
@@ -13,8 +14,21 @@ ALLOWED = {
     "out_for_delivery": {"delivered"},
 }
 
+# Who is allowed to set which status
+ACTOR_CAN_SET = {
+    "chef": {"accepted", "cooking", "ready", "cancelled"},
+    "rider": {"out_for_delivery", "delivered"},
+}
 
-async def change_status(session: AsyncSession, order: Order, new_status: str) -> Order:
+
+async def change_status(
+    session: AsyncSession, order: Order, new_status: str, actor: str = "chef"
+) -> Order:
+    if new_status not in ACTOR_CAN_SET.get(actor, set()):
+        if actor == "chef":
+            raise OrderError(403, "Riders handle pickup and delivery")
+        raise OrderError(403, "Chefs handle cooking and preparation")
+
     if new_status not in ALLOWED.get(order.status, set()):
         raise OrderError(400, f"Cannot move order from {order.status} to {new_status}")
 
@@ -45,4 +59,7 @@ async def change_status(session: AsyncSession, order: Order, new_status: str) ->
     session.add(OrderEvent(order_id=order.id, status=new_status))
     await session.commit()
     await session.refresh(order)
+
+    if new_status == "ready":
+        await create_delivery(session, order)  # auto-assign a rider
     return order
