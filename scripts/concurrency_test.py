@@ -72,7 +72,10 @@ async def main():
                 "/auth/login", data={"username": email, "password": "password123"}
             )
             rr.raise_for_status()
-            return {"Authorization": f"Bearer {rr.json()['access_token']}"}
+            headers = {"Authorization": f"Bearer {rr.json()['access_token']}"}
+            tp = await c.post("/wallet/topup", json={"amount_paise": 100000}, headers=headers)
+            tp.raise_for_status()
+            return headers
 
         customer_headers = await asyncio.gather(
             *(make_customer(i) for i in range(CUSTOMERS))

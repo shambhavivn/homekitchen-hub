@@ -5,6 +5,7 @@ from app.models.order import Order, OrderEvent, OrderItem
 from app.models.slot import SlotDish
 from app.services.delivery import create_delivery
 from app.services.ordering import OrderError
+from app.services.wallet import refund_order, settle_order
 
 ALLOWED = {
     "placed": {"accepted", "cancelled"},
@@ -55,6 +56,10 @@ async def change_status(
                 .values(booked=SlotDish.booked - item.qty)
                 .execution_options(synchronize_session=False)
             )
+        await refund_order(session, order)  # money goes back to the customer
+
+    if new_status == "delivered":
+        await settle_order(session, order)  # chef earning + platform commission
 
     session.add(OrderEvent(order_id=order.id, status=new_status))
     await session.commit()

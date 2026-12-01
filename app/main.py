@@ -5,7 +5,7 @@ from fastapi.responses import FileResponse
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.v1 import auth, chefs, deliveries, dishes, orders, slots
+from app.api.v1 import auth, chefs, deliveries, dishes, orders, slots, wallet
 from app.core.db import get_session
 from app.realtime import ws
 
@@ -18,6 +18,7 @@ app.include_router(dishes.router)
 app.include_router(slots.router)
 app.include_router(orders.router)
 app.include_router(deliveries.router)
+app.include_router(wallet.router)
 app.include_router(ws.router)
 
 

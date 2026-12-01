@@ -10,6 +10,7 @@ from app.models.order import Order, OrderEvent, OrderItem
 from app.models.slot import Slot, SlotDish
 from app.models.user import User
 from app.schemas.order import OrderIn, OrderItemOut, OrderOut
+from app.services.wallet import pay_for_order
 
 
 class OrderError(Exception):
@@ -133,6 +134,11 @@ async def place_order(
                 return await get_order_out(session, existing)
         raise OrderError(409, "Duplicate order")
 
+    # 6. Take payment from the customer's wallet into escrow. If the balance is
+    #    too low, the caller rolls back, which also releases the reserved portions.
+    if not await pay_for_order(session, customer.id, order.id, total):
+        raise OrderError(402, "Insufficient wallet balance. Top up your wallet first.")
+
     session.add_all(
         OrderItem(
             order_id=order.id,
@@ -144,5 +150,5 @@ async def place_order(
         for sd_id, name, qty, price in lines
     )
     session.add(OrderEvent(order_id=order.id, status="placed"))
-    await session.commit()  # reservations + order + items + event: all or nothing
+    await session.commit()  # reservations + order + payment + items: all or nothing
     return await get_order_out(session, order)

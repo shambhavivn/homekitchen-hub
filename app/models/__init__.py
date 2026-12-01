@@ -4,6 +4,7 @@ from app.models.dish import Dish
 from app.models.order import Order, OrderEvent, OrderItem
 from app.models.slot import Slot, SlotDish
 from app.models.user import User
+from app.models.wallet import Wallet, WalletTransaction
 
 __all__ = [
     "User",
@@ -16,4 +17,6 @@ __all__ = [
     "OrderEvent",
     "RiderProfile",
     "Delivery",
+    "Wallet",
+    "WalletTransaction",
 ]
