@@ -1,9 +1,15 @@
+from pathlib import Path
+
 from fastapi import Depends, FastAPI
+from fastapi.responses import FileResponse
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1 import auth, chefs, dishes, orders, slots
 from app.core.db import get_session
+from app.realtime import ws
+
+STATIC_DIR = Path(__file__).parent / "static"
 
 app = FastAPI(title="HomeKitchen Hub")
 app.include_router(auth.router)
@@ -11,6 +17,12 @@ app.include_router(chefs.router)
 app.include_router(dishes.router)
 app.include_router(slots.router)
 app.include_router(orders.router)
+app.include_router(ws.router)
+
+
+@app.get("/kitchen", include_in_schema=False)
+async def kitchen_screen():
+    return FileResponse(STATIC_DIR / "kitchen.html")
 
 
 @app.get("/health")
