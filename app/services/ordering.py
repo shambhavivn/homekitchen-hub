@@ -1,5 +1,5 @@
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
@@ -68,7 +68,7 @@ async def place_order(
     slot = await session.get(Slot, data.slot_id)
     if slot is None:
         raise OrderError(404, "Slot not found")
-    if slot.order_cutoff_at <= datetime.now(timezone.utc):
+    if slot.order_cutoff_at <= datetime.now(UTC):
         raise OrderError(400, "Ordering for this slot is closed")
 
     # 3. Merge duplicate lines and process in a fixed order (avoids deadlocks).

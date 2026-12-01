@@ -1,4 +1,4 @@
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
@@ -56,7 +56,7 @@ async def create_slot(
     chef: ChefProfile = Depends(get_my_chef_profile),
     session: AsyncSession = Depends(get_session),
 ):
-    if data.order_cutoff_at <= datetime.now(timezone.utc):
+    if data.order_cutoff_at <= datetime.now(UTC):
         raise HTTPException(status_code=400, detail="Order cut-off must be in the future")
 
     slot = Slot(chef_id=chef.id, **data.model_dump())

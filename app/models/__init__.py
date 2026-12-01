@@ -7,16 +7,16 @@ from app.models.user import User
 from app.models.wallet import Wallet, WalletTransaction
 
 __all__ = [
-    "User",
     "ChefProfile",
+    "Delivery",
     "Dish",
+    "Order",
+    "OrderEvent",
+    "OrderItem",
+    "RiderProfile",
     "Slot",
     "SlotDish",
-    "Order",
-    "OrderItem",
-    "OrderEvent",
-    "RiderProfile",
-    "Delivery",
+    "User",
     "Wallet",
     "WalletTransaction",
 ]

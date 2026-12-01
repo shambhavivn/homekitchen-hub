@@ -3,7 +3,7 @@ Exactly 5 must succeed. Run while the server is running."""
 import asyncio
 import random
 import uuid
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 
 import httpx
 
@@ -27,7 +27,7 @@ async def main():
         r.raise_for_status()
         dish_id = r.json()[0]["id"]
 
-        cutoff = (datetime.now(timezone.utc) + timedelta(days=1)).isoformat()
+        cutoff = (datetime.now(UTC) + timedelta(days=1)).isoformat()
         slot = None
         for _ in range(30):
             slot_date = date.today() + timedelta(days=random.randint(2, 5000))

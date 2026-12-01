@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import func, select, update
@@ -157,7 +157,7 @@ async def pickup(
     order = await session.get(Order, d.order_id)
 
     d.status = "picked_up"
-    d.picked_at = datetime.now(timezone.utc)
+    d.picked_at = datetime.now(UTC)
     try:
         order = await change_status(session, order, "out_for_delivery", actor="rider")
     except OrderError as e:
@@ -180,7 +180,7 @@ async def deliver(
     order = await session.get(Order, d.order_id)
 
     d.status = "delivered"
-    d.delivered_at = datetime.now(timezone.utc)
+    d.delivered_at = datetime.now(UTC)
     try:
         order = await change_status(session, order, "delivered", actor="rider")
     except OrderError as e:
