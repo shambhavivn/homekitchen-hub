@@ -15,6 +15,9 @@ class Dish(Base):
     description: Mapped[str | None] = mapped_column(String(500))
     price_paise: Mapped[int] = mapped_column(Integer)  # money stored as integer paise
     is_veg: Mapped[bool] = mapped_column(Boolean, default=True)
+    image_url: Mapped[str | None] = mapped_column(String(300))
+    category: Mapped[str | None] = mapped_column(String(40), index=True)
+    calories: Mapped[int | None] = mapped_column(Integer)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
