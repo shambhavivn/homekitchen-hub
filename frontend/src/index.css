@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #1f7a4d;
+  --color-brand-dark: #155937;
+  --color-brand-soft: #e3f3e9;
+  --color-lime: #9bd65c;
+  --color-cream: #fff8ec;
+  --color-ink: #1b2a22;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.hero-bg { background: linear-gradient(135deg, #155937 0%, #1f7a4d 55%, #4d9a3f 100%); }
+.ph-bg { background: linear-gradient(135deg, #e3f3e9, #cfe9a8); }
+@keyframes shimmer { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.skeleton { background: #eadfca; animation: shimmer 1.4s ease-in-out infinite; border-radius: .75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+.hero-art { background: #1f7a4d url('/images/banners/hero-bg.svg') center / cover no-repeat; }

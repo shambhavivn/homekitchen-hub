@@ -16,13 +16,13 @@ MEALS = {"lunch": time(8, 0), "dinner": time(15, 0)}
 KITCHENS = [
     {
         "owner": "Lakshmi Rao",
-        "email": "malnad.mane@example.com",
-        "kitchen_name": "Malnad Mane",
+        "email": "karavali.mane@example.com",
+        "kitchen_name": "Karavali Mane",
         "area": "Sahakar Nagar",
         "address": "Sahakar Nagar, Bengaluru",
         "cuisine": "Karnataka Native",
-        "description": "Traditional Karnataka home meals made with millets and fresh coconut.",
-        "cover_image": "/images/kitchens/malnad-mane.jpg",
+        "description": "Coastal Karnataka home meals, rich in coconut, rice and fresh greens.",
+        "cover_image": "/images/kitchens/karavali-mane.jpg",
         "prep_minutes": 35,
         "dishes": [
             ("Ragi Mudde with Saaru", "Soft ragi balls with protein-rich lentil saaru.", 14900, True, "Meals", 420, "ragi-mudde-saaru"),
